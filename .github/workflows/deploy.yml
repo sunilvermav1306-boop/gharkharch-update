@@ -1,0 +1,32 @@
+name: App update karo
+
+on:
+  push:
+    branches: [main]
+    paths: ["public/**", "firebase.json", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+
+concurrency:
+  group: deploy-live
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GHAR_KHARCH_217F3 }}
+    steps:
+      - name: Firebase chaabi check
+        if: env.KEY == ''
+        run: echo "::warning::Firebase ki chaabi abhi nahi lagi, isliye app update nahi hui. README ka Hissa 3 dekhein."
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: env.KEY != ''
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ env.KEY }}
+          channelId: live
+          projectId: ghar-kharch-217f3

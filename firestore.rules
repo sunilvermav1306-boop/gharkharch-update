@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function userPath(u) { return /databases/$(database)/documents/users/$(u); }
+
+    // Login kiya hua, chalu member jo isi ghar ka hai
+    function isMember(h) {
+      return request.auth != null
+        && exists(userPath(request.auth.uid))
+        && get(userPath(request.auth.uid)).data.home == h
+        && get(userPath(request.auth.uid)).data.active == true;
+    }
+    function isAdmin(h) {
+      return isMember(h) && get(userPath(request.auth.uid)).data.role == 'admin';
+    }
+    // Pehli baar admin banate waqt user aur login ek saath bante hain, isliye "After"
+    function isAdminAfter(h) {
+      return request.auth != null
+        && existsAfter(userPath(request.auth.uid))
+        && getAfter(userPath(request.auth.uid)).data.home == h
+        && getAfter(userPath(request.auth.uid)).data.active == true
+        && getAfter(userPath(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Ghar: jiske paas Ghar code hai wo ek hi baar admin ban sakta hai
+    match /homes/{h} {
+      allow get: if isMember(h);
+      allow create: if request.auth != null && h.size() >= 14
+        && request.resource.data.keys().hasOnly(['owner'])
+        && request.resource.data.owner == request.auth.uid;
+
+      match /exp/{id} { allow read, write: if isMember(h); }
+      match /config/{id} { allow read, write: if isMember(h); }
+    }
+
+    match /users/{u} {
+      allow get: if request.auth != null && (request.auth.uid == u || isAdmin(resource.data.home));
+      allow list: if isAdmin(resource.data.home);
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['home', 'id', 'name', 'role', 'active', 'mustChange'])
+        && request.resource.data.active == true
+        && ((request.resource.data.role == 'member' && u != request.auth.uid
+              && isAdmin(request.resource.data.home))
+          || (request.resource.data.role == 'admin' && u == request.auth.uid
+              && getAfter(/databases/$(database)/documents/homes/$(request.resource.data.home)).data.owner == u));
+      allow update: if request.auth != null
+        && ((u == request.auth.uid
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mustChange']))
+          || (u != request.auth.uid && isAdmin(resource.data.home)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active'])));
+      allow delete: if u != request.auth.uid && isAdmin(resource.data.home);
+    }
+
+    // User ID -> login number. Isme naam, code ya password nahi hota.
+    match /logins/{id} {
+      allow get: if true;
+      allow create: if id.matches('^[a-z0-9_]{3,20}$')
+        && request.resource.data.keys().hasOnly(['uid', 'gen'])
+        && isAdminAfter(getAfter(userPath(request.resource.data.uid)).data.home);
+      allow update: if request.resource.data.keys().hasOnly(['uid', 'gen'])
+        && isAdmin(get(userPath(resource.data.uid)).data.home)
+        && isAdmin(getAfter(userPath(request.resource.data.uid)).data.home);
+    }
+  }
+}
