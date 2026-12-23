@@ -6,13 +6,15 @@ App yahan chalti hai: https://ghar-kharch-217f3.web.app (phone wali APK bhi yahi
 
 > Password is repo mein kahin nahi hain. Repo ko **Private** hi rakhiye.
 
-## Hissa 1: Login chalu karna (sirf ek baar)
+## Hissa 1: Nayi app live karna (sirf ek baar, isi kram mein)
 
-Ye kram zaroor rakhein, warna app thodi der band dikhegi.
+Kram mat badaliye: purani app ki jo entries online nahi pahunchi hain, wo galat kram mein mit sakti hain. Is dauraan koi app uninstall na kare.
 
-1. https://console.firebase.google.com kholiye, project **Ghar kharch** chuniye.
-2. **Authentication → Get started → Sign-in method → Email/Password** par click karke pehla switch **Enable** kijiye, phir **Save**.
-3. Is folder mein **update.bat** par double-click kijiye. Aakhir mein **Deploy complete!** aana chahiye. Isse nayi app aur data ki suraksha ke rules dono lag jaate hain.
+1. [Firebase console](https://console.firebase.google.com) → **Authentication → Sign-in method → Email/Password** Enable kijiye.
+2. **update.bat** chalaiye. Isse sirf nayi app live hoti hai.
+3. **Har member ke phone mein** app band karke dobara kholiye. Login page par hare rang mein "Is phone ki … purani entries surakshit hain" dikhna chahiye. Jis phone mein entries thi par ye line na dikhe, wahan ruk jaiye.
+4. Ab Firebase console mein **Firestore Database → Create database**: ID `(default)`, location `asia-south1`, **production mode**.
+5. **rules-update.bat** chalaiye.
 
 ## Hissa 2: 5 members ke User ID banana
 
@@ -48,7 +50,7 @@ Isse Firebase ki chaabi GitHub ke Secrets mein apne aap lag jaati hai. Command j
 
 `public/index.html` mein badlav karke **main** par Commit kijiye. 1-2 minute mein sabke phone mein nayi app (app dobara kholne par). Progress **Actions** tab mein: hara nishaan = update ho gaya.
 
-`firestore.rules` badle to **update.bat** chalaiye; GitHub sirf app ka page update karta hai.
+`firestore.rules` badle to **rules-update.bat** chalaiye; GitHub sirf app ka page update karta hai.
 
 ## Files
 
@@ -57,6 +59,7 @@ Isse Firebase ki chaabi GitHub ke Secrets mein apne aap lag jaati hai. Command j
 | `public/index.html` | Poori app |
 | `firestore.rules` | Kaun data dekh aur likh sakta hai |
 | `.github/workflows/deploy.yml` | GitHub se auto update |
-| `update.bat` | Windows computer se update |
+| `update.bat` | Windows computer se app update |
+| `rules-update.bat` | Windows computer se data ke rules update |
 | `version.json` | Purani app ka version number |
 | `android/MainActivity.kt` | APK wala code (package `com.example.gharkarcha`) |

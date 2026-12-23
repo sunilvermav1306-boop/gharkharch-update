@@ -110,6 +110,7 @@ label input{margin-top:4px}
 .err{color:var(--late);font-size:15px;margin:6px 0 0;min-height:1px}
 .code{font:800 26px 'Baloo 2',sans-serif;letter-spacing:1px;background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;text-align:center;margin:6px 0 12px;user-select:all}
 .mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.mrow>span:first-child{flex:1 1 140px}.mrow b{display:block;line-height:1.25}.mrow small{color:var(--mut)}
+.okmsg{color:var(--ok);font-weight:600;font-size:15px;margin:14px 0 0}
 .or{text-align:center;color:var(--mut);margin:16px 0;font-size:14px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a1a15;color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:14px;align-items:center;z-index:10;width:max-content;max-width:calc(100% - 24px);box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:15px}
 #toast[hidden]{display:none}
@@ -172,7 +173,7 @@ label input{margin-top:4px}
    ===================================================================== */
 const FIREBASE_CONFIG={apiKey:"AIzaSyAjZo40vAeH8n4C5YkJZLLvRVaR2DopX0M",authDomain:"ghar-kharch-217f3.firebaseapp.com",projectId:"ghar-kharch-217f3",storageBucket:"ghar-kharch-217f3.firebasestorage.app",messagingSenderId:"348447772611",appId:"1:348447772611:web:e43c927acf315656da3776"};
 const FB_VER='10.12.2';
-const APP_VER='4.0';
+const APP_VER='4.1';
 /* User ID ke peeche Firebase ko email chahiye; ye sirf andar use hota hai, is par mail nahi jaata */
 const ID_DOMAIN='members.ghar-kharch-217f3.web.app';
 /* Society ki fixed tareekhein (har mahine) */
@@ -375,19 +376,38 @@ const newCode=()=>{const r=crypto.getRandomValues(new Uint8Array(12));let s='';f
 const normCode=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
 const openMe=()=>auth?(prof?openAccount():openLogin()):openWho();
 function useName(n){me=n;try{localStorage.setItem('gk-me',n)}catch(_){}}
-async function useHome(code,isNew){
- home=code;try{localStorage.setItem('gk-home',code)}catch(_){}
+/* v3 (Ghar code wali app) ki jo entries online nahi pahunchi thi wo Firestore ki "bina login" line mein ruki hoti hain.
+   Naye rules unhe mana kar dete aur wo mit jaati. Isliye kisi bhi online kaam se PEHLE unhe phone mein alag copy karo. */
+async function rescue(){
+ if(!home||localStorage.getItem('gk-rescued')===home)return;
+ const h=fs.doc('homes/'+home),c={source:'cache'},q=await h.collection('exp').get(c),pendX=q.docs.filter(d=>d.metadata.hasPendingWrites).map(d=>clean(d.id,d.data()));
+ let cf=null;try{const d=await h.collection('config').doc('main').get(c);if(d.exists&&d.metadata.hasPendingWrites)cf=cleanCfg(d.data())}catch(_){}
+ if(pendX.length||cf){
+  const L=LS.get(),ids=new Set(pendX.map(x=>x.id)),v={exp:[...L.exp.filter(x=>!ids.has(x.id)),...pendX],cfg:cf?mergeCfg(cf,cleanCfg(L.cfg)):L.cfg};
+  localStorage.setItem('gk-backup',JSON.stringify(v));localStorage.setItem('gk-data',JSON.stringify(v));
+ }
+ localStorage.setItem('gk-rescued',home);
+}
+const mergeCfg=(a,b)=>({members:[...new Set([...a.members,...b.members])],budget:a.budget||b.budget,socs:[...a.socs,...b.socs.filter(x=>!a.socs.some(y=>y.id===x.id))]});
+/* Phone ki entries online bhejo. Server ke haan kehne ke baad hi phone se hatao. */
+async function pushLocal(h){
+ const L=LS.get(),lc=cleanCfg(L.cfg);
+ if(lc.members.length||lc.budget||lc.socs.length){
+  await fs.runTransaction(async t=>{const r=h.collection('config').doc('main'),d=await t.get(r);t.set(r,mergeCfg(cleanCfg(d.exists?d.data():{}),lc))});
+  LS.put({...LS.get(),cfg:cleanCfg({})});
+ }
+ if(!L.exp.length)return;
+ const have=new Set((await h.collection('exp').get(srv)).docs.map(d=>d.id)),todo=L.exp.filter(x=>x.id&&!have.has(x.id));
+ for(let i=0;i<todo.length;i+=400){const b=fs.batch();for(const x of todo.slice(i,i+400)){const{id,...o}=clean(x.id,x);b.set(h.collection('exp').doc(id),o)}await b.commit()}
+ const sent=new Set(L.exp.map(x=>x.id)),N=LS.get();LS.put({...N,exp:N.exp.filter(x=>!sent.has(x.id))});
+ toast(`${L.exp.length} purani entries online bhej di`);
+}
+async function useHome(code){
+ home=code;try{localStorage.setItem('gk-home',code);localStorage.setItem('gk-rescued',code)}catch(_){}
  const h=fs.collection('homes').doc(code);
  A={col:n=>h.collection(n),doc:p=>{const[a,b]=p.split('/');return h.collection(a).doc(b)}};
  mode='db';closeSheet();
- const L=LS.get();
- try{
-  /* offline mein bhi kaam kare: writes queue ho jaate hain, isliye await nahi */
-  if(isNew&&(L.cfg.members?.length||L.cfg.budget||L.cfg.socs?.length))A.doc('config/main').set(cleanCfg(L.cfg)).catch(()=>{});
-  for(const x of L.exp){const{id,...o}=x;A.doc('exp/'+id).set(clean(id,o)).catch(()=>{})}
-  if(L.exp.length){LS.put({exp:[],cfg:L.cfg});toast(`${L.exp.length} purani entries online bhej di`)}
- }catch(_){}
- subCfg();sub();
+ subCfg();sub();pushLocal(h).catch(()=>{const n=LS.get().exp.length;if(n)$('#perm').textContent=`Is phone ki ${n} purani entries abhi online nahi gayi, par phone mein surakshit hain. Internet chalu karke app dobara kholein.`});
 }
 
 /* ---------- login (User ID + password) ---------- */
@@ -410,11 +430,13 @@ async function run(btn,fn){if(btn.disabled)return;btn.disabled=true;say('');try{
 const stop=t=>{throw{say:t}};
 
 function openLogin(msg){
+ const n=LS.get().exp.length;
  $('#sheet').innerHTML=`<div class="sh-h"><h2 id="shT">Login karein</h2></div>
  <p class="muted">Admin ne jo User ID aur password diya hai, wo daaliye.</p>
  <label>User ID<input id="lid" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="jaise papa"></label>
  <label>Password<input id="lpw" type="password" autocomplete="current-password"></label>
  <button class="btn wide" id="lgo" type="button">Login</button><p class="err" id="serr">${e(msg||'')}</p>
+ ${n?`<p class="okmsg">✓ Is phone ki ${n} purani entries surakshit hain. Login karte hi online chali jayengi.</p>`:''}
  <p class="muted" style="margin-top:14px">Password bhool gaye? Admin se naya password banwaiye.</p>
  <p class="or">— sirf pehli baar —</p>
  <button class="btn ghost wide" id="lfirst" type="button">Admin account banayein</button>`;
@@ -455,16 +477,16 @@ async function doClaim(){
  b.set(fs.doc('logins/'+id),{uid:m.user.uid,gen:m.gen});
  try{await b.commit()}catch(x){try{await m.user.delete()}catch(_){}
   if(x.code==='permission-denied')stop('Is ghar ka admin pehle se bana hua hai (usse User ID maangiye), ya Firebase mein naye rules publish nahi hue.');throw x}
- enter(m.user,!old);
+ enter(m.user);
 }
 /* login ke baad: apna member record dekho, phir ghar kholo */
-function enter(user,isNew){
+function enter(user){
  if(unsubP)unsubP();let opened=false;uid=user.uid;
  unsubP=fs.doc('users/'+user.uid).onSnapshot(s=>{
   if(!s.exists||!s.data().active){if(!s.metadata.fromCache)logout('Ye account band hai ya password badla gaya hai. Admin se baat karein.');return}
   prof=s.data();useName(prof.name);
   if(prof.mustChange){if(!gate||!$('#pnew'))openPw(true);return}
-  if(!opened){opened=true;closeSheet();useHome(prof.home,!!isNew).then(()=>{addName(prof.name);if(pend){const p=pend;pend=null;openSheet(...p)}})}
+  if(!opened){opened=true;closeSheet();useHome(prof.home).then(()=>{addName(prof.name);if(pend){const p=pend;pend=null;openSheet(...p)}})}
  },()=>{if(!prof)openLogin('Account ki jaankari nahi mili. Internet check karke dobara login karein.')});
 }
 async function logout(msg){
@@ -627,6 +649,7 @@ Promise.resolve().then(async()=>{
    try{await fs.enablePersistence()}catch(_){}
    auth=au;
   }catch(_){fs=null;$('#net').textContent='Internet nahi mila, isliye abhi data sirf is phone mein save ho raha hai. Internet chalu karke app dobara kholein.';return}
+  try{await rescue()}catch(_){$('#net').textContent='Is phone ki purani entries ki copy nahi ban paayi. App ko uninstall na karein, data clear na karein, aur admin ko batayein.';return}
   const off=auth.onAuthStateChanged(u=>{off();if(u)enter(u);else openLogin()});
   return}
  $('#net').textContent='Abhi data sirf is phone mein save ho raha hai. Family ke saath share karne ke liye app mein Firebase jodna hoga.';
