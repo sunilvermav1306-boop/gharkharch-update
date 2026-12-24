@@ -1,167 +1,198 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi-Latn" data-th="hara">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" id="tc" content="#07473a">
 <title>Ghar Kharch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1311);--ink:light-dark(#22160f,#f4ece6);--mut:light-dark(#6b5d55,#b6a79e);--line:light-dark(#ece4df,#3a2c27);--card:light-dark(#fff,#241a17);--soft:light-dark(#faf6f3,#211815);--red:#a8231b;--mari:#ffb703;--ok:#15803d;--late:#d03a2f}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
-header.band{background:var(--red);color:#fff;padding-bottom:clamp(26px,4vw,52px)}
-.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.t{font:800 clamp(30px,4vw,40px)/1.05 'Baloo 2',sans-serif;margin:0 auto 0 0}
-.mebtn{min-height:44px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.1);color:#fff;font:600 15px Hind,sans-serif;padding:0 16px;cursor:pointer}
-.mebtn b{font-weight:600;opacity:.75;margin-right:4px}
-.mon{display:flex;align-items:center;gap:6px;margin-top:18px}
-.mon button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
-.mon span{font:600 19px 'Baloo 2',sans-serif;min-width:150px;text-align:center}
-.big{font:800 clamp(52px,10vw,88px)/1 'Baloo 2',sans-serif;margin:10px 0 2px;font-variant-numeric:tabular-nums}
-#meta{margin:0;color:#ffe3dc;font-size:16px}
-.meter{margin-top:16px;max-width:560px}
-.track{height:12px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden}
+:root,[data-th=hara]{--a:#0b6b52;--a2:#07473a;--soft-a:#e3f2ec}
+[data-th=jamun]{--a:#6b2fa0;--a2:#421a69;--soft-a:#f0e7f8}
+[data-th=neel]{--a:#1c56b8;--a2:#0f3375;--soft-a:#e4edfb}
+[data-th=gulabi]{--a:#b8265e;--a2:#7a1440;--soft-a:#fbe6ee}
+:root{color-scheme:light;--bg:#f3f5f4;--ink:#17211d;--mut:#5c6964;--line:#e0e6e3;--card:#fff;--soft:#f0f3f1;--txt-a:var(--a);--mari:#ffb703;--ok:#13773a;--late:#c92f26;--sh:0 1px 2px rgba(16,40,32,.05),0 6px 20px rgba(16,40,32,.06);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+[data-dark]{color-scheme:dark;--bg:#101513;--ink:#edf3f0;--mut:#a2b0aa;--line:#2b3531;--card:#1a211e;--soft:#232c28;--ok:#58cf86;--late:#ff8a7e;--sh:none}
+[data-dark][data-th=hara]{--soft-a:#173a30;--txt-a:#6fdcb8}[data-dark][data-th=jamun]{--soft-a:#33214a;--txt-a:#cda6f5}[data-dark][data-th=neel]{--soft-a:#1b2f55;--txt-a:#9dc0ff}[data-dark][data-th=gulabi]{--soft-a:#4a1c30;--txt-a:#ffa3c4}
+.edge{--st:34px;--sb:48px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Hind,system-ui,sans-serif;overflow-x:hidden}
+button{font-family:inherit}
+.in{max-width:760px;margin:0 auto;padding:0 16px}
+.hero{position:relative;overflow:hidden;background:var(--a2);background-image:radial-gradient(120% 130% at 100% 0,var(--a) 0,var(--a2) 70%);color:#fff;padding:calc(16px + var(--st)) 0 26px;border-radius:0 0 28px 28px}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;border:26px solid rgba(255,255,255,.05);box-shadow:0 0 0 26px rgba(255,255,255,.035);pointer-events:none}
+.hero .in{position:relative;z-index:1}
+.top{display:flex;align-items:center;gap:12px}
+.t{font:800 24px/1.1 'Baloo 2',sans-serif;margin:0 auto 0 0}
+.mebtn{display:flex;align-items:center;gap:8px;min-height:44px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font:600 15px Hind,sans-serif;padding:0 14px 0 6px;cursor:pointer;max-width:55%}
+.mebtn i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--mari);color:#2b1d00;display:grid;place-items:center;font:700 16px 'Baloo 2',sans-serif}
+#mename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mon{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.mon button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.mon span{font:600 18px 'Baloo 2',sans-serif}
+.big{font:800 clamp(44px,14vw,64px)/1.05 'Baloo 2',sans-serif;margin:8px 0 0;text-align:center;font-variant-numeric:tabular-nums}
+#meta{margin:0;text-align:center;opacity:.88;font-size:15px}
+.track{height:10px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:16px}
 .track i{display:block;height:100%;background:var(--mari);border-radius:999px;transition:width .4s}
-.track.over i{background:#fff}
-#budtxt,#soctxt{font-size:15px;margin:6px 0 0;color:#ffe3dc}
-#budtxt b{color:#fff;font-size:17px}
-.msg{background:rgba(0,0,0,.22);border-radius:10px;padding:8px 12px;font-size:15px;margin:14px 0 0;max-width:720px}
+.track.over i{background:#ff8a7e}
+#budtxt{font-size:15px;margin:8px 0 0;text-align:center}
+#budtxt button{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;font:600 15px Hind,sans-serif;padding:8px;cursor:pointer}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mini div{background:rgba(255,255,255,.1);border-radius:16px;padding:10px 14px}
+.mini small{display:block;font-size:13px;opacity:.85}.mini b{font:700 20px/1.2 'Baloo 2',sans-serif;font-variant-numeric:tabular-nums}
+body:not([data-tab=k]) :is(.mini,.track,#budtxt){display:none}
+body:not([data-tab=k]) .hero{padding-bottom:18px}body:not([data-tab=k]) .big{font-size:38px;margin-top:2px}
+.msg{background:var(--card);border-left:4px solid var(--mari);box-shadow:var(--sh);border-radius:12px;padding:10px 14px;font-size:15px;margin:14px 0 0}
 .msg:empty{display:none}
-main.band{padding-top:22px}
-.tabs{display:flex;gap:8px;margin:0 0 22px;border-bottom:2px solid var(--line)}
-.tab{min-height:48px;padding:0 18px;border:0;background:none;color:var(--mut);font:700 18px 'Baloo 2',sans-serif;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
-.tab.on{color:var(--red);border-bottom-color:var(--red)}
-.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
-h2{font:700 24px/1.15 'Baloo 2',sans-serif;margin:0 0 4px}
+main{padding:20px 0 calc(110px + var(--sb))}
+h2{font:700 20px/1.2 'Baloo 2',sans-serif;margin:0}
+.sec{display:flex;align-items:center;gap:10px;margin:24px 0 10px}.sec:first-child{margin-top:0}.sec h2{margin-right:auto}
+.link{border:0;background:none;color:var(--txt-a);font:600 15px Hind,sans-serif;min-height:44px;padding:0 4px;cursor:pointer}
 .muted{color:var(--mut);font-size:15px;margin:0 0 14px}
-#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.tile{display:flex;gap:10px;align-items:center;text-align:left;min-height:68px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.tile:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 16px rgba(80,30,20,.12)}
-.tile:disabled{opacity:.5;cursor:not-allowed}
-.tile b{display:block;font-weight:600;font-size:15px;line-height:1.2}
-.tile small{display:block;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
-.mk{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 17px 'Baloo 2',sans-serif}
-.mk.sm{width:30px;height:30px;font-size:14px;border-radius:8px}
-.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--soft)}
-.card h3{font:700 18px 'Baloo 2',sans-serif;margin:0 0 10px}
-.card+.card{margin-top:16px}
-.br{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:7px 0;font-size:15px}
-.br .bt{height:10px;background:var(--line);border-radius:999px;overflow:hidden}.br .bt i{display:block;height:100%;border-radius:999px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border:0;border-radius:18px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.tile:active{transform:scale(.97)}.tile:disabled{opacity:.5}
+.tile b{font-weight:600;font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.tile small{color:var(--mut);font-size:12px;line-height:1;font-variant-numeric:tabular-nums}
+.mk{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:23px;line-height:1;background:var(--c1)}
+.mk.sm{width:42px;height:42px;font-size:21px}
+[data-dark] .mk{background:var(--c2)}
+.card{border-radius:20px;padding:16px;background:var(--card);box-shadow:var(--sh)}
+.card h3{font:700 17px 'Baloo 2',sans-serif;margin:0 0 10px}.card+.card{margin-top:14px}
+.br{margin:12px 0;font-size:15px}.br:last-child{margin-bottom:0}
+.br .bh{display:flex;gap:8px;margin-bottom:4px}.br .bh span:first-child{flex:1}
+.br .bt{display:block;height:8px;background:var(--soft);border-radius:999px;overflow:hidden}.br .bt i{display:block;height:100%;border-radius:999px}
 .bv,.amt{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:600}
-.bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#bf{display:flex;gap:8px;margin-top:4px}
-input,select{font:16px Hind,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
-.btn{min-height:44px;border-radius:10px;border:0;background:var(--red);color:#fff;font:600 16px Hind,sans-serif;padding:0 18px;cursor:pointer;white-space:nowrap}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.okb{background:var(--ok)}
-.btn.wide{width:100%;min-height:52px;font-size:18px;margin-top:6px}
+#bf{display:flex;gap:8px}#bf input{flex:1}#bf .btn{flex:none}
+input,select{font:16px Hind,sans-serif;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:100%}
+.btn{min-height:48px;border-radius:14px;border:0;background:var(--a);color:#fff;font:600 16px Hind,sans-serif;padding:0 18px;cursor:pointer;white-space:nowrap}
+.btn:disabled{opacity:.6}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.okb{background:#13773a}.btn.sm{min-height:44px;font-size:15px;padding:0 14px}
+.btn.wide{width:100%;min-height:52px;font-size:17px;margin-top:8px;white-space:normal}
 :is(button,input,select):focus-visible{outline:3px solid var(--mari);outline-offset:2px}
-.lh{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:36px 0 14px}
-.lh h2{margin-right:auto}
-.lh select{width:auto;min-width:160px}
-.day h3{display:flex;justify-content:space-between;font:700 16px 'Baloo 2',sans-serif;margin:18px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
-.row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.flt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.day h3{display:flex;justify-content:space-between;font:600 15px Hind,sans-serif;color:var(--mut);margin:18px 4px 8px}
+.rows{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:4px 14px}
+.row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
 .rb{flex:1;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:4px 0;cursor:pointer;min-height:44px}
-.rb b{font-weight:600;display:block;line-height:1.25}.rb small{color:var(--mut);font-size:14px}
-.del{min-height:40px;border:1px solid var(--line);background:none;color:var(--mut);border-radius:9px;padding:0 10px;font:500 14px Hind,sans-serif;cursor:pointer;white-space:nowrap}
-.empty{border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--mut)}
+.rb b{font-weight:600;display:block;line-height:1.3}.rb small{color:var(--mut);font-size:14px;display:block;line-height:1.35}
+.del{min-height:44px;border:0;background:var(--soft);color:var(--ink);border-radius:12px;padding:0 12px;font:600 14px Hind,sans-serif;cursor:pointer;white-space:nowrap}
+.bin{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mut);border-radius:12px;cursor:pointer;display:grid;place-items:center}
+.bin svg{width:20px;height:20px}
+.empty{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:28px 20px;text-align:center;color:var(--mut)}.empty span{display:block;font-size:34px;line-height:1.2}
 /* Society */
 .ssum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.ssum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ssum div{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:10px 12px}
 .ssum small{display:block;color:var(--mut);font-size:13px}
-.ssum b{font:800 22px 'Baloo 2',sans-serif;font-variant-numeric:tabular-nums}
+.ssum b{font:700 19px 'Baloo 2',sans-serif;font-variant-numeric:tabular-nums}
 .ssum .g b{color:var(--ok)}.ssum .r b{color:var(--late)}
-#soclist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:18px}
-.sday{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}
-.sday.today{border:2px solid var(--mari)}
-.sday.late{border-left:5px solid var(--late)}
-.sday.done{border-left:5px solid var(--ok)}
-.sdh{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.dn{flex:none;width:48px;height:48px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font:800 22px 'Baloo 2',sans-serif}
-.sday.empty-d .dn{background:var(--line);color:var(--mut)}
+#soclist{display:grid;gap:12px}
+.sday{border-radius:20px;padding:12px 14px;background:var(--card);box-shadow:var(--sh)}
+.sday.empty-d{padding:6px 14px;box-shadow:none;background:transparent;border:1.5px dashed var(--line)}
+.sday.today{outline:2px solid var(--mari)}
+.sdh{display:flex;align-items:center;gap:12px}
+.dn{flex:none;width:44px;height:44px;border-radius:14px;background:var(--soft-a);color:var(--txt-a);display:grid;place-items:center;font:800 20px 'Baloo 2',sans-serif}
+.sday.late .dn{background:var(--late);color:#fff}.sday.done .dn{background:#13773a;color:#fff}[data-dark] .sday.late .dn{color:#3a0703}
+.sday.empty-d .dn{background:var(--soft);color:var(--mut)}
 .sdh>span:nth-child(2){flex:1}
-.sdh b{display:block;font-weight:600;line-height:1.2}.sdh small{color:var(--mut);font-size:14px}
-.srow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
-.srow .rb small{display:block}
-.st{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.st.paid{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
-.st.late{background:color-mix(in srgb,var(--late) 15%,transparent);color:var(--late)}
-.dayx{font-size:14px;color:var(--mut);margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+.sdh b{display:block;font-weight:600;line-height:1.25}.sdh small{color:var(--mut);font-size:14px}
+.srow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.sdh+.srow{margin-top:10px}
+.st{font-size:13px;font-weight:600}.st.paid{color:var(--ok)}.st.late{color:var(--late)}
+.dayx{font-size:14px;color:var(--mut);margin:6px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+/* neeche ka menu */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--sb)}
+.nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;height:66px}
+.nav button{border:0;background:none;color:var(--mut);font:600 12.5px Hind,sans-serif;height:66px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+.nav svg{width:24px;height:24px}
+.nav .on{color:var(--txt-a)}
+.nav #add{width:60px;height:60px;border-radius:50%;background:var(--mari);color:#2b1d00;margin:-26px auto 0;box-shadow:0 0 0 5px var(--bg),0 8px 18px rgba(0,0,0,.18)}
+.nav #add svg{width:28px;height:28px}
 /* sheet */
-.ov{position:fixed;inset:0;background:rgba(20,8,5,.5);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:0}
-.ov[hidden]{display:none}
-.sheet{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px 26px}
-@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:22px}}
-.sh-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.sh-h h2{margin:0 auto 0 0}
-.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:24px;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(5,18,14,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{background:var(--bg);width:min(560px,100%);max-height:calc(94vh - var(--st));overflow:auto;border-radius:26px 26px 0 0;padding:18px 18px calc(22px + var(--sb))}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:26px}}
+.edge .ov:not(.full):focus-within{align-items:flex-start;padding-top:var(--st)}.edge .ov:not(.full):focus-within .sheet{border-radius:26px}
+.ov.full{background:var(--a2);background-image:radial-gradient(120% 60% at 100% 0,var(--a) 0,var(--a2) 70%);flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto}
+.ov.full .sheet{flex:1 0 auto;max-height:none;border-radius:28px 28px 0 0}
+.edge .ov.full:focus-within .sheet{padding-bottom:45vh}
+@media(min-width:700px){.ov.full .sheet{flex:0 0 auto;border-radius:28px;margin-bottom:40px}}
+.brand{display:none;color:#fff;text-align:center;padding:calc(30px + var(--st)) 16px 24px}.ov.full .brand{display:block}
+.brand svg{width:62px;height:62px}.brand b{display:block;font:800 30px/1.2 'Baloo 2',sans-serif}.brand span{opacity:.88}
+.sh-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}.sh-h h2{margin:0 auto 0 0;font-size:22px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:24px;cursor:pointer}
+.sheet :is(.x,.btn.ghost){background:var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.chip{min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Hind,sans-serif;padding:0 14px;cursor:pointer}
-.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.chip{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Hind,sans-serif;padding:0 15px;cursor:pointer}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
 .chip.lg{min-height:50px;font-size:17px;padding:0 20px}
-label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
-label input{margin-top:4px}
+.sw{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:8px;vertical-align:-3px;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}label input{margin-top:4px}
 .lbl{font-size:14px;font-weight:600;margin:0 0 6px}
-#amt{font:700 34px 'Baloo 2',sans-serif;min-height:64px}
-.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
+#amt{font:700 36px 'Baloo 2',sans-serif;min-height:68px;text-align:center}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px}
 .who{font-size:15px;color:var(--mut);margin:2px 0 6px}
-.err{color:var(--late);font-size:15px;margin:6px 0 0;min-height:1px}
-.code{font:800 26px 'Baloo 2',sans-serif;letter-spacing:1px;background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;text-align:center;margin:6px 0 12px;user-select:all}
-.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.mrow>span:first-child{flex:1 1 140px}.mrow b{display:block;line-height:1.25}.mrow small{color:var(--mut)}
+.err{color:var(--late);font-size:15px;font-weight:600;margin:8px 0 0}.err:empty{display:none}
+.code{font:800 26px 'Baloo 2',sans-serif;letter-spacing:1px;background:var(--card);border:1.5px dashed var(--line);border-radius:14px;padding:10px 14px;text-align:center;margin:6px 0 12px;user-select:all;-webkit-user-select:all}
+.note{background:var(--soft-a);border-radius:16px;padding:12px 14px;font-size:15px;margin:0 0 14px}
 .okmsg{color:var(--ok);font-weight:600;font-size:15px;margin:14px 0 0}
-.or{text-align:center;color:var(--mut);margin:16px 0;font-size:14px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a1a15;color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:14px;align-items:center;z-index:10;width:max-content;max-width:calc(100% - 24px);box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:15px}
-#toast[hidden]{display:none}
-#toast button{min-height:40px;background:var(--mari);color:#2a1a15;border:0;border-radius:8px;font:600 15px Hind,sans-serif;padding:0 12px;cursor:pointer}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.mrow>span:first-child{flex:1 1 100%}.mrow b{display:block;line-height:1.25}.mrow small{color:var(--mut)}
+.or{text-align:center;color:var(--mut);margin:16px 0 6px;font-size:14px}
+#toast{position:fixed;left:50%;bottom:calc(92px + var(--sb));transform:translateX(-50%);background:#17211d;color:#fff;border-radius:14px;padding:10px 16px;display:flex;gap:14px;align-items:center;z-index:10;width:max-content;max-width:calc(100% - 24px);box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:15px}
+#toast button{min-height:44px;background:var(--mari);color:#2b1d00;border:0;border-radius:10px;font:600 15px Hind,sans-serif;padding:0 12px;cursor:pointer;white-space:nowrap}
 [hidden]{display:none!important}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.br{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) auto}.g2{grid-template-columns:minmax(0,1fr)}.lh select{flex:1 1 140px}#soclist{grid-template-columns:minmax(0,1fr)}.ssum b{font-size:18px}}
-@media(prefers-reduced-motion:reduce){.tile,.track i{transition:none}}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.mut{color:var(--mut)}
 </style>
 </head>
 <body>
-<header class="band"><div class="in">
-  <div class="top"><h1 class="t">Ghar Kharch</h1><button class="mebtn" id="me" type="button"><b>Aap:</b><span id="mename">Naam chunein</span></button></div>
+<header class="hero"><div class="in">
+  <div class="top"><h1 class="t">Ghar Kharch</h1><button class="mebtn" id="me" type="button" aria-label="Mera account"><i id="mei">?</i><span id="mename">Naam chunein</span></button></div>
   <div class="mon"><button id="mprev" type="button" aria-label="Pichhla mahina">‹</button><span id="mlabel"></span><button id="mnext" type="button" aria-label="Agla mahina">›</button></div>
   <p class="big" id="total">₹0</p>
-  <p id="meta">Is mahine ka kul kharcha</p>
-  <div class="meter"><div class="track" id="track"><i id="fill" style="width:0"></i></div><p id="budtxt"></p><p id="soctxt"></p></div>
-  <p class="msg" id="perm"></p><p class="msg" id="net"></p>
+  <p id="meta"></p>
+  <div class="track" id="track"><i id="fill" style="width:0"></i></div><p id="budtxt"></p>
+  <div class="mini"><div><small>Aaj ka kharcha</small><b id="tdy">₹0</b></div><div><small>Society baaki</small><b id="soctxt">₹0</b></div></div>
 </div></header>
-<main class="band"><div class="in">
-  <div class="tabs" role="tablist"><button type="button" class="tab on" data-tab="k" role="tab">Kharcha</button><button type="button" class="tab" data-tab="s" role="tab">Society</button></div>
+<main><div class="in">
+  <p class="msg" id="perm" style="margin:0 0 14px"></p><p class="msg" id="net" style="margin:0 0 14px"></p>
 
   <section id="vk">
-  <div class="grid">
-    <section aria-labelledby="qh">
-      <h2 id="qh">Kharcha jodein</h2>
-      <p class="muted">Category par ek click kariye, item chuniye, amount daaliye — bas.</p>
-      <div id="tiles"></div>
-    </section>
-    <aside>
-      <div class="card"><h3>Category ke hisaab se</h3><div id="bycat"></div></div>
-      <div class="card"><h3>Kisne kitna kharcha kiya</h3><div id="bymem"></div></div>
-      <div class="card"><h3>Mahine ka budget</h3><form id="bf"><input id="bin" inputmode="numeric" placeholder="jaise 25000" aria-label="Mahine ka budget"><button class="btn" type="submit">Set karein</button></form></div>
-    </aside>
-  </div>
-  <div class="lh"><h2>Saari entries</h2>
-    <select id="fcat" aria-label="Category filter"></select>
-    <select id="fmem" aria-label="Member filter"></select>
-    <button class="btn ghost" id="csv" type="button">CSV copy karein</button>
-  </div>
-  <div id="list"></div>
+    <div class="sec"><h2>Kharcha jodein</h2><button class="link" id="more" type="button">Sab dekhein</button></div>
+    <div id="tiles" class="tiles"></div>
+    <div class="sec"><h2>Abhi ke kharche</h2><button class="link" type="button" data-tab="h">Poori list</button></div>
+    <div id="recent"></div>
+  </section>
+
+  <section id="vh" hidden>
+    <div class="sec"><h2>Saari entries</h2><button class="link" id="csv" type="button">Excel ke liye copy</button></div>
+    <div class="flt"><select id="fcat" aria-label="Category filter"></select><select id="fmem" aria-label="Member filter"></select></div>
+    <div id="list"></div>
   </section>
 
   <section id="vs" hidden>
-    <div class="lh" style="margin-top:0"><h2>Society / Committee</h2><button class="btn" id="socadd" type="button">+ Nayi society jodein</button></div>
-    <p class="muted">Har mahine in tareekhon par society ke paise dene hote hain. Paise dene ke baad "Diya" dabaiye — entry kharche mein bhi jud jayegi aur sab members ko dikhegi.</p>
+    <div class="sec"><h2>Society / Committee</h2><button class="btn sm" id="socadd" type="button">+ Nayi society</button></div>
+    <p class="muted">Paise dene ke baad "Diya" dabaiye. Entry kharche mein apne aap jud jayegi.</p>
     <div class="ssum" id="ssum"></div>
     <div id="soclist"></div>
   </section>
+
+  <section id="vr" hidden>
+    <div class="card"><h3>Mahine ka budget</h3><form id="bf"><input id="bin" inputmode="numeric" placeholder="jaise 25000" aria-label="Mahine ka budget"><button class="btn" type="submit">Set karein</button></form></div>
+    <div class="card"><h3>Kisne kitna kharcha kiya</h3><div id="bymem"></div></div>
+    <div class="card"><h3>Kahan kitna kharcha hua</h3><div id="bycat"></div></div>
+  </section>
 </div></main>
-<div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"></div></div>
+<nav class="nav"><div>
+  <button type="button" data-tab="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 9.5V20h14V9.5M10 20v-6h4v6"/></svg>Ghar</button>
+  <button type="button" data-tab="h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Hisaab</button>
+  <button type="button" id="add" aria-label="Naya kharcha jodein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" data-tab="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4M9.5 15l2 2 3.500-3.500"/></svg>Society</button>
+  <button type="button" data-tab="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Report</button>
+</div></nav>
+<div class="ov full" id="ov"><div class="brand"><svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="18" fill="#ffb703"/><path d="M14 31L32 15l18 16v19H14z" fill="#2b1d00"/><path d="M25 27h14M25 32.500h14M25 27h5a5.500 5.500 0 010 11h-5l9 8" stroke="#ffb703" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Ghar Kharch</b><span>Poore ghar ka hisaab, ek jagah</span></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><h2 id="shT" style="text-align:center;padding:40px 0">Khul raha hai…</h2></div></div>
 <div id="toast" hidden role="status"></div>
 <script>
 /* =====================================================================
@@ -173,7 +204,7 @@ label input{margin-top:4px}
    ===================================================================== */
 const FIREBASE_CONFIG={apiKey:"AIzaSyAjZo40vAeH8n4C5YkJZLLvRVaR2DopX0M",authDomain:"ghar-kharch-217f3.firebaseapp.com",projectId:"ghar-kharch-217f3",storageBucket:"ghar-kharch-217f3.firebasestorage.app",messagingSenderId:"348447772611",appId:"1:348447772611:web:e43c927acf315656da3776"};
 const FB_VER='10.12.2';
-const APP_VER='4.1';
+const APP_VER='5.0';
 /* User ID ke peeche Firebase ko email chahiye; ye sirf andar use hota hai, is par mail nahi jaata */
 const ID_DOMAIN='members.ghar-kharch-217f3.web.app';
 /* Society ki fixed tareekhein (har mahine) */
@@ -182,30 +213,30 @@ const SOC_DAYS=[3,5,6,7,10,11,15,19,20,25];
 const $=s=>document.querySelector(s);
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CATS=[
- {id:'ration',n:'Ration / Kirana',c:'#c2410c',it:['Atta','Chawal','Daal','Tel','Cheeni','Masale','Chai patti','Besan / Sooji / Maida','Namak','Dry fruits','Kirana saman']},
- {id:'dairy',n:'Doodh / Dairy',c:'#0e7490',it:['Doodh','Dahi','Paneer','Ghee','Makhan','Ande']},
- {id:'sabzi',n:'Sabzi / Fal',c:'#4d7c0f',it:['Sabzi','Fal','Pyaz-Tamatar','Aalu','Hari sabzi']},
- {id:'bijli',n:'Bijli bill',c:'#ca8a04',it:['Bijli bill','Inverter / Battery']},
- {id:'gas',n:'Gas cylinder',c:'#b91c1c',it:['LPG cylinder','PNG bill']},
- {id:'paani',n:'Paani',c:'#0369a1',it:['Paani bill','RO / Water can','Tanker']},
- {id:'mobile',n:'Mobile / Internet',c:'#6d28d9',it:['Mobile recharge','WiFi / Broadband','DTH recharge']},
- {id:'petrol',n:'Petrol / Safar',c:'#334155',it:['Petrol','Diesel','CNG','Gaadi service','Gaadi insurance','Parking / Toll','Auto / Cab','Bus / Train']},
- {id:'kiraya',n:'Kiraya / EMI',c:'#9f1239',it:['Ghar ka kiraya','Loan EMI','Insurance','Maintenance','Property tax']},
- {id:'society',n:'Society / Committee',c:'#7e22ce',it:['Society kist','Committee','BC / Kitty']},
- {id:'bachat',n:'Bachat / Nivesh',c:'#15803d',it:['SIP / Mutual fund','RD','FD','LIC premium','Sona / Chandi','Post office','Gullak']},
- {id:'padhai',n:'Padhai',c:'#1d4ed8',it:['School fees','Tuition','Kitaab-Copy','Stationery','Van / Bus fees','Exam / Form fees']},
- {id:'bachche',n:'Bachche',c:'#db2777',it:['Pocket money','Khilone','Baby saman / Diaper','Hobby class','Birthday party']},
- {id:'dawai',n:'Dawai / Doctor',c:'#be123c',it:['Dawai','Doctor fees','Test / Lab','Health insurance','Chashma / Dant']},
- {id:'kapde',n:'Kapde / Joote',c:'#a21caf',it:['Kapde','Joote','Darzi','Press / Dhobi']},
- {id:'salon',n:'Salon / Parlour',c:'#c026d3',it:['Hair cut','Parlour','Cosmetics']},
- {id:'bahar',n:'Bahar khana',c:'#ea580c',it:['Restaurant','Online order','Chaat / Snacks','Mithai']},
- {id:'manoranjan',n:'Ghoomna / Manoranjan',c:'#0891b2',it:['OTT (Netflix, Hotstar)','Movie','Trip / Ghoomna','Hotel']},
- {id:'ghar',n:'Ghar / Repair',c:'#57534e',it:['Plumber','Electrician','AC / Cooler service','Ghar ka saman','Bartan','Furniture','Painting']},
- {id:'safai',n:'Safai / Saabun',c:'#0f766e',it:['Saabun-Shampoo','Detergent','Safai saman','Toothpaste','Kooda / Safai wala']},
- {id:'staff',n:'Kaamwali / Staff',c:'#7c2d12',it:['Kaamwali','Driver','Mali','Chowkidar','Doodhwala (mahina)']},
- {id:'tyohar',n:'Tyohaar / Gift',c:'#d97706',it:['Gift','Shagun','Pooja saman','Tyohaar kharcha','Daan']},
- {id:'udhaar',n:'Udhaar / Len-den',c:'#475569',it:['Udhaar diya','Udhaar chukaya','Rishtedaar ko diya']},
- {id:'other',n:'Other',c:'#6b7280',it:['Other']}
+ {id:'ration',i:'🛒',n:'Ration / Kirana',c:'#c2410c',it:['Atta','Chawal','Daal','Tel','Cheeni','Masale','Chai patti','Besan / Sooji / Maida','Namak','Dry fruits','Kirana saman']},
+ {id:'dairy',i:'🥛',n:'Doodh / Dairy',c:'#0e7490',it:['Doodh','Dahi','Paneer','Ghee','Makhan','Ande']},
+ {id:'sabzi',i:'🥦',n:'Sabzi / Fal',c:'#4d7c0f',it:['Sabzi','Fal','Pyaz-Tamatar','Aalu','Hari sabzi']},
+ {id:'bijli',i:'💡',n:'Bijli bill',c:'#ca8a04',it:['Bijli bill','Inverter / Battery']},
+ {id:'gas',i:'🔥',n:'Gas cylinder',c:'#b91c1c',it:['LPG cylinder','PNG bill']},
+ {id:'paani',i:'💧',n:'Paani',c:'#0369a1',it:['Paani bill','RO / Water can','Tanker']},
+ {id:'mobile',i:'📱',n:'Mobile / Internet',c:'#6d28d9',it:['Mobile recharge','WiFi / Broadband','DTH recharge']},
+ {id:'petrol',i:'⛽',n:'Petrol / Safar',c:'#334155',it:['Petrol','Diesel','CNG','Gaadi service','Gaadi insurance','Parking / Toll','Auto / Cab','Bus / Train']},
+ {id:'kiraya',i:'🏠',n:'Kiraya / EMI',c:'#9f1239',it:['Ghar ka kiraya','Loan EMI','Insurance','Maintenance','Property tax']},
+ {id:'society',i:'🤝',n:'Society / Committee',c:'#7e22ce',it:['Society kist','Committee','BC / Kitty']},
+ {id:'bachat',i:'💰',n:'Bachat / Nivesh',c:'#15803d',it:['SIP / Mutual fund','RD','FD','LIC premium','Sona / Chandi','Post office','Gullak']},
+ {id:'padhai',i:'📚',n:'Padhai',c:'#1d4ed8',it:['School fees','Tuition','Kitaab-Copy','Stationery','Van / Bus fees','Exam / Form fees']},
+ {id:'bachche',i:'🧸',n:'Bachche',c:'#db2777',it:['Pocket money','Khilone','Baby saman / Diaper','Hobby class','Birthday party']},
+ {id:'dawai',i:'💊',n:'Dawai / Doctor',c:'#be123c',it:['Dawai','Doctor fees','Test / Lab','Health insurance','Chashma / Dant']},
+ {id:'kapde',i:'👕',n:'Kapde / Joote',c:'#a21caf',it:['Kapde','Joote','Darzi','Press / Dhobi']},
+ {id:'salon',i:'💇',n:'Salon / Parlour',c:'#c026d3',it:['Hair cut','Parlour','Cosmetics']},
+ {id:'bahar',i:'🍽️',n:'Bahar khana',c:'#ea580c',it:['Restaurant','Online order','Chaat / Snacks','Mithai']},
+ {id:'manoranjan',i:'🎬',n:'Ghoomna / Movie',c:'#0891b2',it:['OTT (Netflix, Hotstar)','Movie','Trip / Ghoomna','Hotel']},
+ {id:'ghar',i:'🔧',n:'Ghar / Repair',c:'#57534e',it:['Plumber','Electrician','AC / Cooler service','Ghar ka saman','Bartan','Furniture','Painting']},
+ {id:'safai',i:'🧼',n:'Safai / Saabun',c:'#0f766e',it:['Saabun-Shampoo','Detergent','Safai saman','Toothpaste','Kooda / Safai wala']},
+ {id:'staff',i:'🧹',n:'Kaamwali / Staff',c:'#7c2d12',it:['Kaamwali','Driver','Mali','Chowkidar','Doodhwala (mahina)']},
+ {id:'tyohar',i:'🎁',n:'Tyohaar / Gift',c:'#d97706',it:['Gift','Shagun','Pooja saman','Tyohaar kharcha','Daan']},
+ {id:'udhaar',i:'💸',n:'Udhaar / Len-den',c:'#475569',it:['Udhaar diya','Udhaar chukaya','Rishtedaar ko diya']},
+ {id:'other',i:'📦',n:'Other',c:'#6b7280',it:['Other']}
 ];
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DN=['Ravivaar','Somvaar','Mangalvaar','Budhvaar','Guruvaar','Shukravaar','Shanivaar'];
@@ -223,7 +254,7 @@ const longDay=k=>{const[a,b,c]=k.split('-').map(Number);const d=new Date(a,b-1,c
 const catOf=id=>CATS.find(c=>c.id===id)||CATS[CATS.length-1];
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
-let mode='local',A=null,uid='',canW=true,month=todayK().slice(0,7),rows=[],cfg={members:[],budget:0,socs:[]},me='',pName='',fc='',fm='',unsub=null,unsubC=null,tmr=null,sh=null,pend=null,tab='k',fs=null,home='',auth=null,prof=null,unsubP=null,gate=false,lastPw='',members=[];
+let mode='local',A=null,uid='',canW=true,month=todayK().slice(0,7),rows=[],cfg={members:[],budget:0,socs:[]},me='',pName='',fc='',fm='',unsub=null,unsubC=null,tmr=null,sh=null,pend=null,tab='k',fs=null,home='',auth=null,prof=null,unsubP=null,gate=false,guest=false,noDb=false,lastPw='',members=[];
 try{me=localStorage.getItem('gk-me')||'';home=localStorage.getItem('gk-home')||''}catch(_){}
 const LS={get(){try{const v=JSON.parse(localStorage.getItem('gk-data'));if(v&&Array.isArray(v.exp))return v}catch(_){}return{exp:[],cfg:{members:[],budget:0,socs:[]}}},put(v){try{localStorage.setItem('gk-data',JSON.stringify(v))}catch(_){}}};
 const clean=(id,x)=>({id,amt:Number(x.amt)||0,cat:String(x.cat||'other'),item:String(x.item||'Other'),note:String(x.note||''),mem:String(x.mem||'—'),by:String(x.by||''),soc:String(x.soc||''),day:/^\d{4}-\d{2}-\d{2}$/.test(x.day)?x.day:month+'-01',month:String(x.month||month),ts:Number(x.ts)||0});
@@ -255,41 +286,63 @@ const socKist=(s,m)=>s.start?mdiff(s.start,m)+1:0;
 const socPaid=s=>rows.filter(r=>r.soc===s.id).reduce((a,r)=>a+r.amt,0);
 function socStats(){const act=cfg.socs.filter(s=>socActive(s,month));let due=0,paid=0;for(const s of act){due+=s.amt;paid+=Math.min(socPaid(s),s.amt)}return{act,due,paid,left:Math.max(0,due-paid)}}
 
+const mk=(c,sm)=>`<span class="mk${sm?' sm':''}" style="--c1:${c.c}22;--c2:${c.c}66">${c.i}</span>`;
+const BIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+const rowH=(r,day)=>{const c=catOf(r.cat);return `<div class="row">${mk(c,1)}<button type="button" class="rb" data-ed="${e(r.id)}"${canW===false?' disabled':''}><b>${e(r.item)}</b><small>${day?e(dayLbl(r.day))+' · ':c.n!==r.item?c.n+' · ':''}${e(r.mem)}${r.note?' · '+e(r.note):''}</small></button><span class="amt">${fmt(r.amt)}</span>${canW!==false&&!day?`<button type="button" class="bin" data-del="${e(r.id)}" aria-label="${e(r.item)} hatayein">${BIN}</button>`:''}</div>`};
+const FIRST=['ration','dairy','sabzi','bijli','gas','petrol','mobile','dawai'];
+let allCat=false;
+const tileH=(cs,by)=>cs.map(c=>`<button type="button" class="tile" data-cat="${c.id}"${canW===false?' disabled':''}>${mk(c)}<b>${c.n}</b>${by[c.id]?`<small>${fmt(by[c.id])}</small>`:''}</button>`).join('');
 /* ---------- draw ---------- */
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let k=false;try{k=document.execCommand('copy')}catch(_){}a.remove();return k}}
 function draw(){
  const tk=todayK(),tot=rows.reduce((s,r)=>s+r.amt,0),tdy=rows.filter(r=>r.day===tk).reduce((s,r)=>s+r.amt,0);
+ document.body.dataset.tab=tab;
  $('#mlabel').textContent=mlabel(month);
  $('#total').textContent=fmt(tot);
- $('#meta').textContent=`${mlabel(month)} ka kul kharcha · ${rows.length} entries${month===tk.slice(0,7)?' · Aaj '+fmt(tdy):''}`;
- $('#mename').textContent=me||'Naam chunein';
+ $('#meta').textContent=rows.length?`Is mahine ka kul kharcha · ${rows.length} entries`:'Is mahine abhi koi kharcha nahi';
+ $('#tdy').textContent=fmt(tdy);
+ $('#mename').textContent=me||'Naam chunein';$('#mei').textContent=me?[...me][0].toUpperCase():'?';
  const b=cfg.budget;
- $('#track').classList.toggle('over',b>0&&tot>b);
+ $('#track').hidden=!(b>0);$('#track').classList.toggle('over',tot>b);
  $('#fill').style.width=(b>0?Math.min(100,tot/b*100):0)+'%';
- $('#budtxt').innerHTML=b>0?`Budget ${fmt(b)} · ${tot<=b?'<b>'+fmt(b-tot)+'</b> abhi bacha hai':'<b>'+fmt(tot-b)+'</b> budget se zyada'}`:'Budget set nahi hai — neeche set kar sakte hain.';
- const ss=socStats();
- $('#soctxt').textContent=ss.act.length?`Society: ${fmt(ss.due)} dena · ${fmt(ss.paid)} diya · ${fmt(ss.left)} baaki`:'';
- for(const t of document.querySelectorAll('.tab'))t.classList.toggle('on',t.dataset.tab===tab);
- $('#vk').hidden=tab!=='k';$('#vs').hidden=tab!=='s';
+ $('#budtxt').innerHTML=b>0?`Budget ${fmt(b)} · ${tot<=b?'<b>'+fmt(b-tot)+'</b> bacha hai':'<b>'+fmt(tot-b)+'</b> zyada ho gaya'}`:'<button type="button" data-tab="r">Mahine ka budget set karein</button>';
+ const ss=socStats();$('#soctxt').textContent=fmt(ss.left);
+ for(const t of document.querySelectorAll('.nav [data-tab]')){t.classList.toggle('on',t.dataset.tab===tab);t.setAttribute('aria-current',t.dataset.tab===tab?'page':'false')}
+ for(const k of['k','h','s','r'])$('#v'+k).hidden=tab!==k;
  const byCat={};for(const r of rows)byCat[r.cat]=(byCat[r.cat]||0)+r.amt;
  const byMem={};for(const r of rows)byMem[r.mem]=(byMem[r.mem]||0)+r.amt;
- $('#tiles').innerHTML=CATS.map(c=>`<button type="button" class="tile" data-cat="${c.id}"${canW===false?' disabled':''}><span class="mk" style="background:${c.c}">${c.n[0]}</span><span><b>${c.n}</b><small>${byCat[c.id]?fmt(byCat[c.id]):'Is mahine —'}</small></span></button>`).join('');
- const bars=(o,lab,col)=>{const a=Object.entries(o).sort((x,y)=>y[1]-x[1]);if(!a.length)return'<p class="muted">Is mahine abhi koi kharcha nahi.</p>';const mx=a[0][1]||1;return a.map(([k,v])=>`<div class="br"><span class="bl">${lab(k)}</span><span class="bt"><i style="width:${v/mx*100}%;background:${col(k)}"></i></span><span class="bv">${fmt(v)}</span></div>`).join('')};
- $('#bycat').innerHTML=bars(byCat,k=>catOf(k).n,k=>catOf(k).c);
- $('#bymem').innerHTML=bars(byMem,k=>e(k),()=>'var(--red)');
+ $('#tiles').innerHTML=tileH(allCat?CATS:FIRST.map(catOf),byCat);$('#more').textContent=allCat?'Kam dikhayein':'Sab dekhein';
+ const bars=(o,lab,col)=>{const a=Object.entries(o).sort((x,y)=>y[1]-x[1]);if(!a.length)return'<p class="muted" style="margin:0">Is mahine abhi koi kharcha nahi.</p>';const mx=a[0][1]||1;return a.map(([k,v])=>`<div class="br"><span class="bh"><span>${lab(k)}</span><span class="mut">${tot?Math.round(v/tot*100):0}%</span><span class="bv">${fmt(v)}</span></span><span class="bt"><i style="width:${v/mx*100}%;background:${col(k)}"></i></span></div>`).join('')};
+ $('#bycat').innerHTML=bars(byCat,k=>catOf(k).i+' '+catOf(k).n,k=>catOf(k).c);
+ $('#bymem').innerHTML=bars(byMem,k=>e(k),()=>'var(--a)');
  if(document.activeElement!==$('#bin'))$('#bin').value=b||'';
  $('#bin').disabled=canW===false;$('#socadd').disabled=canW===false;
  const mems=[...new Set([...cfg.members,...rows.map(r=>r.mem)])];
  $('#fcat').innerHTML='<option value="">Sab categories</option>'+CATS.map(c=>`<option value="${c.id}"${fc===c.id?' selected':''}>${c.n}</option>`).join('');
  $('#fmem').innerHTML='<option value="">Sab members</option>'+mems.map(m=>`<option value="${e(m)}"${fm===m?' selected':''}>${e(m)}</option>`).join('');
  drawSoc(ss);
- const L=rows.filter(r=>(!fc||r.cat===fc)&&(!fm||r.mem===fm)).sort((a,b)=>b.day.localeCompare(a.day)||b.ts-a.ts);
- if(!L.length){$('#list').innerHTML=`<div class="empty">${rows.length?'Is filter mein koi entry nahi.':`${mlabel(month)} mein abhi koi kharcha nahi juda. Upar kisi category par click karke pehli entry daaliye.`}</div>`;return}
+ const srt=(a,b)=>b.day.localeCompare(a.day)||b.ts-a.ts,none=t=>`<div class="empty"><span>🧾</span>${t}</div>`;
+ const rc=[...rows].sort(srt).slice(0,5);
+ $('#recent').innerHTML=rc.length?`<div class="rows">${rc.map(r=>rowH(r,1)).join('')}</div>`:none('Abhi koi entry nahi. Neeche + dabakar pehla kharcha jodiye.');
+ const L=rows.filter(r=>(!fc||r.cat===fc)&&(!fm||r.mem===fm)).sort(srt);
+ if(!L.length){$('#list').innerHTML=none(rows.length?'Is filter mein koi entry nahi.':`${mlabel(month)} mein koi kharcha nahi.`);return}
  const g={};for(const r of L)(g[r.day]=g[r.day]||[]).push(r);
- $('#list').innerHTML=Object.keys(g).map(d=>`<section class="day"><h3><span>${e(dayLbl(d))}</span><span class="amt">${fmt(g[d].reduce((s,r)=>s+r.amt,0))}</span></h3>${g[d].map(r=>{const c=catOf(r.cat);return `<div class="row"><span class="mk sm" style="background:${c.c}">${c.n[0]}</span><button type="button" class="rb" data-ed="${e(r.id)}"${canW===false?' disabled':''}><b>${e(r.item)}</b><small>${c.n}${r.note?' · '+e(r.note):''} · ${e(r.mem)}</small></button><span class="amt">${fmt(r.amt)}</span>${canW!==false?`<button type="button" class="del" data-del="${e(r.id)}">Hatao</button>`:''}</div>`}).join('')}</section>`).join('');
+ $('#list').innerHTML=Object.keys(g).map(d=>`<section class="day"><h3><span>${e(dayLbl(d))}</span><span class="amt">${fmt(g[d].reduce((s,r)=>s+r.amt,0))}</span></h3><div class="rows">${g[d].map(r=>rowH(r)).join('')}</div></section>`).join('');
 }
+/* + button: pehle category chuno */
+function openPick(){const by={};for(const r of rows)by[r.cat]=(by[r.cat]||0)+r.amt;
+ $('#sheet').innerHTML=`<div class="sh-h"><h2 id="shT">Kis cheez ka kharcha?</h2><button type="button" class="x" data-x aria-label="Band karein">×</button></div><div class="tiles" style="grid-template-columns:repeat(4,minmax(0,1fr))">${tileH(CATS,{})}</div>`;
+ $('#sheet').scrollTop=0;$('#ov').hidden=false}
+/* theme: har phone ki apni */
+const THS=[['hara','Hara','#0b6b52'],['jamun','Jamuni','#6b2fa0'],['neel','Neela','#1c56b8'],['gulabi','Gulabi','#b8265e']],MDS=[['auto','Phone jaisa'],['din','Din'],['raat','Raat']];
+const dkq=matchMedia('(prefers-color-scheme:dark)');
+function theme(k,v){let t='hara',m='auto';try{if(k)localStorage.setItem(k,v);t=localStorage.getItem('gk-th')||t;m=localStorage.getItem('gk-mode')||m}catch(_){}
+ const H=document.documentElement;H.dataset.th=t;H.toggleAttribute('data-dark',m==='raat'||(m==='auto'&&dkq.matches));$('#tc').content=getComputedStyle(H).getPropertyValue('--a2').trim();return{t,m}}
+if(dkq.addEventListener)dkq.addEventListener('change',()=>theme());
+const themeH=()=>{const{t,m}=theme();return `<p class="lbl" style="margin-top:18px">App ka rang</p><div class="chips">${THS.map(x=>`<button type="button" class="chip${x[0]===t?' on':''}" data-th-set="${x[0]}"><span class="sw" style="background:${x[2]}"></span>${x[1]}</button>`).join('')}</div><p class="lbl">Din ya raat</p><div class="chips">${MDS.map(x=>`<button type="button" class="chip${x[0]===m?' on':''}" data-md-set="${x[0]}">${x[1]}</button>`).join('')}</div>`};
 
 function drawSoc(ss){
- $('#ssum').innerHTML=`<div><small>Is mahine dena</small><b>${fmt(ss.due)}</b></div><div class="g"><small>Diya</small><b>${fmt(ss.paid)}</b></div><div class="r"><small>Baaki</small><b>${fmt(ss.left)}</b></div>`;
+ $('#ssum').innerHTML=`<div><small>Kul dena</small><b>${fmt(ss.due)}</b></div><div class="g"><small>Diya</small><b>${fmt(ss.paid)}</b></div><div class="r"><small>Baaki</small><b>${fmt(ss.left)}</b></div>`;
  const tk=todayK(),days=[...new Set([...SOC_DAYS,...ss.act.map(s=>s.day)])].sort((a,b)=>a-b);
  $('#soclist').innerHTML=days.map(d=>{
   const k=dueKey(month,d),list=ss.act.filter(s=>s.day===d);
@@ -303,7 +356,7 @@ function drawSoc(ss){
    const st=p>=s.amt?`<span class="st paid">✓ Diya${pr?' '+e(dayLbl(pr.day))+' · '+e(pr.mem):''}</span>`:p>0?`<span class="st late">${fmt(p)} diya · ${fmt(s.amt-p)} baaki</span>`:past?'<span class="st late">Baaki hai</span>':'';
    const btn=canW!==false&&p<s.amt?`<button type="button" class="btn okb" data-pay="${e(s.id)}">Diya</button>`:'';
    return `<div class="srow"><button type="button" class="rb" data-sed="${e(s.id)}"${canW===false?' disabled':''}><b>${e(s.name)}</b><small>${info}</small>${st?'<small>'+st+'</small>':''}</button>${btn}</div>`}).join('');
-  return `<section class="sday ${cls}"><div class="sdh"><span class="dn">${d}</span><span><b>${e(longDay(k))}</b><small>${list.length?`${list.length} society · ${fmt(due)} dena · ${fmt(paid)} diya`:'Is tareekh par koi society nahi'}</small></span>${canW!==false?`<button type="button" class="del" data-sadd="${d}">+ Jodein</button>`:''}</div>${srows}${dayAll.length?`<p class="dayx">Is din ka kul kharcha (sab milakar): <b>${fmt(dayTot)}</b> · ${dayAll.length} entries</p>`:''}</section>`}).join('');
+  return `<section class="sday ${cls}"><div class="sdh"><span class="dn">${d}</span><span><b>${e(longDay(k))}</b><small>${list.length?`${list.length} society · ${fmt(due)}`:'Is tareekh par koi society nahi'}</small></span>${canW!==false?`<button type="button" class="del" data-sadd="${d}">+ Jodein</button>`:''}</div>${srows}${dayAll.length?`<p class="dayx">Is din ka kul kharcha (sab milakar): <b>${fmt(dayTot)}</b> · ${dayAll.length} entries</p>`:''}</section>`}).join('');
 }
 
 /* ---------- sheets ---------- */
@@ -312,7 +365,7 @@ function openSheet(catId,edit,preset){
  const c=catOf(catId),r=edit||preset||{};
  sh={k:'exp',cat:c.id,item:r.item||c.it[0],id:r.id||null,by:r.by||'',mem:r.mem||me,soc:r.soc||''};
  const items=c.it.includes(sh.item)?c.it:[sh.item,...c.it];
- $('#sheet').innerHTML=`<div class="sh-h"><span class="mk" style="background:${c.c}">${c.n[0]}</span><h2 id="shT">${edit?'Entry badlein':preset?'Society kist dena':c.n}</h2><button type="button" class="x" data-x aria-label="Band karein">×</button></div>
+ $('#sheet').innerHTML=`<div class="sh-h">${mk(c)}<h2 id="shT">${edit?'Entry badlein':preset?'Society kist dena':c.n}</h2><button type="button" class="x" data-x aria-label="Band karein">×</button></div>
  <div class="chips" role="group" aria-label="Item">${items.map(i=>`<button type="button" class="chip${i===sh.item?' on':''}" data-it="${e(i)}">${e(i)}</button>`).join('')}</div>
  <label>Amount (₹)<input id="amt" inputmode="decimal" autocomplete="off" placeholder="0" value="${r.amt||''}"></label>
  <div class="chips">${[10,20,50,100,200,500].map(v=>`<button type="button" class="chip" data-q="${v}">+${v}</button>`).join('')}</div>
@@ -325,7 +378,7 @@ function openSoc(s,day){
  const x=s||{day:day||SOC_DAYS[0],start:month};
  sh={k:'soc',id:s?s.id:null,day:x.day,mem:x.mem||''};
  const ms=cfg.members;
- $('#sheet').innerHTML=`<div class="sh-h"><span class="mk" style="background:#7e22ce">S</span><h2 id="shT">${s?'Society badlein':'Nayi society'}</h2><button type="button" class="x" data-x aria-label="Band karein">×</button></div>
+ $('#sheet').innerHTML=`<div class="sh-h">${mk(catOf('society'))}<h2 id="shT">${s?'Society badlein':'Nayi society'}</h2><button type="button" class="x" data-x aria-label="Band karein">×</button></div>
  <label>Society ka naam<input id="sn" maxlength="40" value="${e(x.name||'')}" placeholder="jaise Sharma ji committee"></label>
  <label>Har mahine kitna dena (₹)<input id="sa" inputmode="numeric" value="${x.amt||''}" placeholder="jaise 2000"></label>
  <p class="lbl">Har mahine kis tareekh ko</p>
@@ -356,10 +409,11 @@ function openWho(){
  ${ms.length?`<div class="chips">${ms.map(m=>`<button type="button" class="chip lg${m===me?' on':''}" data-me="${e(m)}">${e(m)}</button>`).join('')}</div>`:''}
  <label>${ms.length?'Naam list mein nahi hai? Naya jodein':'Apna naam likhiye'}<input id="nm" maxlength="30" placeholder="jaise Papa, Mummy, Rahul" value="${ms.length?'':e(pName)}"></label>
  <button class="btn wide" id="nmadd" type="button"${canW===false?' disabled':''}>Ye main hoon</button>
- `;
+ ${me?themeH():''}${guest?`<button class="btn ghost wide" id="glogin" type="button">Login page</button><p class="muted" style="margin:14px 0 0">Version ${APP_VER} · Is phone mein ${LS.get().exp.length} entries</p>`:''} `;
  $('#ov').hidden=false;
 }
-function closeSheet(){$('#ov').hidden=true;sh=null;gate=false}
+function setGate(v){gate=v;$('#ov').classList.toggle('full',v)}
+function closeSheet(){$('#ov').hidden=true;sh=null;setGate(false)}
 function setMe(n){me=n;try{localStorage.setItem('gk-me',n)}catch(_){}closeSheet();draw();if(pend){const p=pend;pend=null;openSheet(...p)}}
 async function saveSheet(){
  const a=parseFloat(String($('#amt').value).replace(/[^0-9.]/g,''));
@@ -374,7 +428,11 @@ async function saveSheet(){
 const CODE_AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode=()=>{const r=crypto.getRandomValues(new Uint8Array(12));let s='';for(let i=0;i<12;i++){s+=CODE_AB[r[i]%CODE_AB.length];if(i%4===3&&i<11)s+='-'}return 'GK-'+s};
 const normCode=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
-const openMe=()=>auth?(prof?openAccount():openLogin()):openWho();
+const openMe=()=>auth&&!guest?(prof?openAccount():openLogin()):openWho();
+/* Kya Firebase mein database bana hai? Na bana ho to login ho hi nahi sakta. */
+async function dbMissing(){try{const c=new AbortController();setTimeout(()=>c.abort(),6000);const q=await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/logins/0?key=${FIREBASE_CONFIG.apiKey}`,{signal:c.signal});if(q.status!==404)return false;return /does not exist for project/i.test((await q.json()).error.message)}catch(_){return false}}
+/* Login chalu hone tak app phone mein hi chale. Login ke baad ye entries online jaati hain. */
+function startGuest(){guest=true;mode='local';try{me=localStorage.getItem('gk-me')||me}catch(_){}closeSheet();localLoad();$('#net').textContent='Members ka login abhi chalu nahi hua hai. Tab tak kharcha isi phone mein save hoga aur login hote hi online chala jayega.';if(!me)openWho()}
 function useName(n){me=n;try{localStorage.setItem('gk-me',n)}catch(_){}}
 /* v3 (Ghar code wali app) ki jo entries online nahi pahunchi thi wo Firestore ki "bina login" line mein ruki hoti hain.
    Naye rules unhe mana kar dete aur wo mit jaati. Isliye kisi bhi online kaam se PEHLE unhe phone mein alag copy karo. */
@@ -418,6 +476,7 @@ const srv={source:'server'};
 const tmpPw=()=>{const r=crypto.getRandomValues(new Uint8Array(8));return [...r].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('')};
 const say=t=>{const n=$('#serr');if(n)n.textContent=t};
 function errTxt(x){const c=String(x&&x.code||'');
+ if(noDb)return 'Login abhi chalu nahi hai: Firebase mein database banana baaki hai.';
  if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return 'User ID ya password galat hai.';
  if(/too-many-requests/.test(c))return 'Bahut baar galat password daala gaya. Thodi der baad try karein.';
  if(/network-request-failed|unavailable/.test(c))return 'Internet nahi mil raha. Internet chalu karke dobara try karein.';
@@ -426,7 +485,7 @@ function errTxt(x){const c=String(x&&x.code||'');
  if(/weak-password/.test(c))return 'Password kam se kam 6 akshar ka rakhiye.';
  return 'Nahi ho paaya, dobara try karein. ('+(c||'error')+')'}
 /* ek button ka kaam: dobara click na ho, error dikhe */
-async function run(btn,fn){if(btn.disabled)return;btn.disabled=true;say('');try{await fn()}catch(x){say(x&&x.say||errTxt(x))}finally{btn.disabled=false}}
+async function run(btn,fn){if(btn.disabled)return;const tx=btn.textContent;btn.disabled=true;if(btn.matches('.wide'))btn.textContent='Ruk jaiye…';say('');try{await fn()}catch(x){if(noDb||/unavailable/.test(x&&x.code))noDb=await dbMissing();say(x&&x.say||errTxt(x))}finally{btn.disabled=false;if(btn.textContent==='Ruk jaiye…')btn.textContent=tx}}
 const stop=t=>{throw{say:t}};
 
 function openLogin(msg){
@@ -436,11 +495,12 @@ function openLogin(msg){
  <label>User ID<input id="lid" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="jaise papa"></label>
  <label>Password<input id="lpw" type="password" autocomplete="current-password"></label>
  <button class="btn wide" id="lgo" type="button">Login</button><p class="err" id="serr">${e(msg||'')}</p>
+ ${noDb?`<p class="note" style="margin:14px 0 0">Login abhi chalu nahi hai: Firebase mein database banana baaki hai. Tab tak app aise hi chala sakte hain.</p><button class="btn ghost wide" id="lguest" type="button">Abhi bina login ke chalayein</button>`:''}
  ${n?`<p class="okmsg">✓ Is phone ki ${n} purani entries surakshit hain. Login karte hi online chali jayengi.</p>`:''}
  <p class="muted" style="margin-top:14px">Password bhool gaye? Admin se naya password banwaiye.</p>
  <p class="or">— sirf pehli baar —</p>
  <button class="btn ghost wide" id="lfirst" type="button">Admin account banayein</button>`;
- $('#ov').hidden=false;gate=true;
+ $('#ov').hidden=false;setGate(true);
 }
 async function doLogin(){
  const id=normId($('#lid').value),pw=$('#lpw').value;
@@ -460,7 +520,7 @@ function openClaim(){
  <p class="muted">${home?'Ye code is phone mein pehle se tha. Ise rehne dein, tabhi purani entries dikhengi.':'Pehle se app chala rahe the to purana code zaroor daaliye, tabhi purani entries dikhengi. Bilkul naya ghar hai to khaali chhodiye.'}</p>
  <button class="btn wide" id="cgo" type="button">Admin account banayein</button>
  <button class="btn ghost wide" id="cback" type="button">Wapas login par</button><p class="err" id="serr"></p>`;
- $('#ov').hidden=false;gate=true;
+ $('#ov').hidden=false;setGate(true);
 }
 /* id.1@, id.2@ ... jo khaali ho wahi account bane */
 async function mkAuth(a,id,pw,gen){for(let i=0;i<8;i++){try{const c=await a.createUserWithEmailAndPassword(mail(id,gen+i),pw);return{user:c.user,gen:gen+i}}catch(x){if(x.code!=='auth/email-already-in-use')throw x}}stop('Ye User ID nahi mil sakti, doosri chuniye.')}
@@ -504,7 +564,7 @@ function openPw(force){
  <label>Naya password (kam se kam 6 akshar)<input id="pnew" type="password" autocomplete="new-password"></label>
  <label>Naya password dobara<input id="pnew2" type="password" autocomplete="new-password"></label>
  <button class="btn wide" id="pgo" type="button">Password save karein</button>${force?'<button class="btn ghost wide" id="aout" type="button">Logout</button>':''}<p class="err" id="serr"></p>`;
- $('#ov').hidden=false;gate=!!force;
+ $('#ov').hidden=false;setGate(!!force);
 }
 async function doPw(){
  const u=auth.currentUser,old=$('#pold')?$('#pold').value:lastPw,n=$('#pnew').value;
@@ -519,7 +579,7 @@ function openAccount(){
  $('#sheet').innerHTML=`<div class="sh-h"><h2 id="shT">${e(prof.name)}</h2><button type="button" class="x" data-x aria-label="Band karein">×</button></div>
  <p class="muted">User ID: <b>${e(prof.id)}</b>${prof.role==='admin'?' · Admin':''}</p>
  ${prof.role==='admin'?'<button class="btn wide" id="amem" type="button">Members aur unke password</button>':''}
- <button class="btn ghost wide" id="apw" type="button">Mera password badlein</button>
+ ${themeH()}<button class="btn ghost wide" id="apw" type="button">Mera password badlein</button>
  <button class="btn ghost wide" id="aout" type="button">Logout</button>
  <p class="muted" style="margin:14px 0 0">Version ${APP_VER}</p>`;
  $('#ov').hidden=false;
@@ -578,8 +638,16 @@ function showCred(name,id,pw){
 let tt=null;
 function toast(m,act,fn){const t=$('#toast');t.innerHTML=`<span>${e(m)}</span>${act?`<button type="button" id="tact">${e(act)}</button>`:''}`;t.hidden=false;if(act)$('#tact').onclick=()=>{t.hidden=true;fn()};clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},6000)}
 
-document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-tab]');if(b){tab=b.dataset.tab;draw()}});
-$('#tiles').addEventListener('click',ev=>{const b=ev.target.closest('[data-cat]');if(!b||b.disabled)return;if(b.dataset.cat==='society'&&cfg.socs.length){tab='s';draw();window.scrollTo({top:$('main').offsetTop,behavior:'smooth'});return}openSheet(b.dataset.cat)});
+document.addEventListener('click',ev=>{const b=ev.target.closest('button[data-tab]');if(b){tab=b.dataset.tab;draw();window.scrollTo(0,0)}});
+$('#more').onclick=()=>{allCat=!allCat;draw()};
+$('#add').onclick=()=>{if(canW!==false)openPick()};
+/* Phone ka back button: pehle sheet band, phir Ghar tab, phir app se bahar */
+let guard=false;
+addEventListener('pointerup',()=>{if(!guard){guard=true;try{history.pushState({gk:1},'')}catch(_){guard=false}}});
+addEventListener('popstate',()=>{guard=false;if(!$('#ov').hidden&&!gate){pend=null;closeSheet()}else if(tab!=='k'){tab='k';draw();window.scrollTo(0,0)}else if(!gate)toast('Bahar jaane ke liye phir se back dabaiye')});
+$('#tiles').addEventListener('click',ev=>{const b=ev.target.closest('[data-cat]');if(b&&!b.disabled)pickCat(b.dataset.cat)});
+function pickCat(id){if(id==='society'&&cfg.socs.length){closeSheet();tab='s';draw();window.scrollTo(0,0);return}openSheet(id)}
+$('#recent').addEventListener('click',ev=>{const b=ev.target.closest('[data-ed]');if(b){const r=rows.find(x=>x.id===b.dataset.ed);if(r)openSheet(r.cat,r)}});
 $('#list').addEventListener('click',async ev=>{
  const d=ev.target.closest('[data-del]');
  if(d){const id=d.dataset.del,r=rows.find(x=>x.id===id);if(!r)return;const{id:_,...body}=r;if(await safe(()=>delExp(id)))toast(`${r.item} ${fmt(r.amt)} hata diya`,'Wapas laao',()=>safe(()=>putExp(id,body)));return}
@@ -604,6 +672,10 @@ $('#ov').addEventListener('click',ev=>{
  const on=(id,fn)=>{const b=ev.target.closest(id);if(b)run(b,fn);return !!b};
  if(on('#lgo',doLogin)||on('#cgo',doClaim)||on('#pgo',doPw)||on('#madd',addMember))return;
  if(ev.target.closest('#lfirst')){openClaim();return}
+ if(ev.target.closest('#lguest')){startGuest();return}
+ if(ev.target.closest('#glogin')){guest=false;openLogin();return}
+ const pc=ev.target.closest('[data-cat]');if(pc){pickCat(pc.dataset.cat);return}
+ const ts=ev.target.closest('[data-th-set],[data-md-set]');if(ts){const d=ts.dataset;d.thSet?theme('gk-th',d.thSet):theme('gk-mode',d.mdSet);for(const c of ts.parentNode.children)c.classList.toggle('on',c===ts);return}
  if(ev.target.closest('#cback')){openLogin();return}
  if(ev.target.closest('#apw')){openPw(false);return}
  if(ev.target.closest('#aout')){logout();return}
@@ -614,7 +686,7 @@ $('#ov').addEventListener('click',ev=>{
   /* pehla click poochta hai, doosra karta hai */
   if(!mr.dataset.sure){mr.dataset.sure='1';mr.dataset.t=mr.textContent;mr.textContent='Pakka?';setTimeout(()=>{if(mr.isConnected&&!mr.disabled){delete mr.dataset.sure;mr.textContent=mr.dataset.t}},4000);return}
   run(mr,async()=>{if(mr.dataset.mreset)await resetMember(mr.dataset.mreset);else{const m=members.find(x=>x.uid===mr.dataset.mact);await fs.doc('users/'+m.uid).update({active:!m.active});openMembers()}});return}
- if(ev.target.closest('#mshare')){if(navigator.share)navigator.share({text:credTxt}).catch(()=>{});else navigator.clipboard.writeText(credTxt).then(()=>toast('Copy ho gaya, WhatsApp mein paste karein'),()=>toast('Copy nahi ho paaya, screenshot bhej dijiye'));return}
+ if(ev.target.closest('#mshare')){if(navigator.share)navigator.share({text:credTxt}).catch(()=>{});else copyTxt(credTxt).then(k=>toast(k?'Copy ho gaya, WhatsApp mein paste karein':'Copy nahi ho paaya, screenshot bhej dijiye'));return}
 });
 $('#ov').addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(!gate){pend=null;closeSheet()}}else if(ev.key==='Enter'&&ev.target.id==='amt'){ev.preventDefault();saveSheet()}else if(ev.key==='Enter'&&{lpw:1,cpw2:1,pnew2:1}[ev.target.id]){ev.preventDefault();$('#lgo,#cgo,#pgo').click()}else if(ev.key==='Enter'&&ev.target.id==='nm'){ev.preventDefault();$('#nmadd').click()}});
 $('#me').onclick=openMe;
@@ -626,11 +698,13 @@ $('#bf').addEventListener('submit',ev=>{ev.preventDefault();const n=Math.max(0,M
 $('#csv').onclick=async()=>{
  const L=[...rows].sort((a,b)=>a.day.localeCompare(b.day)||a.ts-b.ts);
  const txt=[['Date','Category','Item','Amount','Member','Note'],...L.map(r=>[r.day,catOf(r.cat).n,r.item,r.amt,r.mem,r.note])].map(a=>a.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
- try{await navigator.clipboard.writeText(txt);toast('CSV copy ho gaya — Excel ya Google Sheets mein paste karein')}catch(_){toast('Copy nahi ho paaya')}};
+ toast(await copyTxt(txt)?'Copy ho gaya. Excel ya Google Sheets mein paste karein':'Copy nahi ho paaya')};
 
 /* ---------- start ---------- */
-const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-localLoad();
+const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;setTimeout(no,15000);document.head.appendChild(s)});
+/* Naye Android par app status bar ke neeche tak failti hai; wahan upar-neeche jagah chhodo */
+if(/; wv\)/.test(navigator.userAgent)&&innerHeight>=screen.height-4)document.documentElement.classList.add('edge');
+theme();localLoad();
 Promise.resolve().then(async()=>{
  let db=null,user=null;
  try{if(window.claude&&window.claude.use)[db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')])}catch(_){}
@@ -638,7 +712,7 @@ Promise.resolve().then(async()=>{
   A={col:n=>db.collection(n),doc:p=>db.doc(p)};mode='db';
   if(user){try{uid=(await user.id())||''}catch(_){}try{const p=await user.me();pName=(p&&p.name)||''}catch(_){}
    try{const w=await user.can('data.write');if(w===false){canW=false;$('#perm').textContent='Aapko is app mein sirf dekhne ki permission hai. Kharcha jodne ke liye owner se Contributor access maangiye.'}}catch(_){}}
-  subCfg();sub();if(!me&&canW!==false)openWho();return}
+  closeSheet();subCfg();sub();if(!me&&canW!==false)openWho();return}
  if(FIREBASE_CONFIG){
   try{
    await loadJs(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-app-compat.js`);
@@ -648,11 +722,11 @@ Promise.resolve().then(async()=>{
    if(window.GK_EMU){fs.useEmulator(...window.GK_EMU.fs);au.useEmulator(window.GK_EMU.auth)}
    try{await fs.enablePersistence()}catch(_){}
    auth=au;
-  }catch(_){fs=null;$('#net').textContent='Internet nahi mila, isliye abhi data sirf is phone mein save ho raha hai. Internet chalu karke app dobara kholein.';return}
-  try{await rescue()}catch(_){$('#net').textContent='Is phone ki purani entries ki copy nahi ban paayi. App ko uninstall na karein, data clear na karein, aur admin ko batayein.';return}
-  const off=auth.onAuthStateChanged(u=>{off();if(u)enter(u);else openLogin()});
+  }catch(_){fs=null;$('#net').textContent='Internet nahi mila, isliye abhi data sirf is phone mein save ho raha hai. Internet chalu karke app dobara kholein.';closeSheet();if(!me)openWho();return}
+  try{await rescue()}catch(_){$('#net').textContent='Is phone ki purani entries ki copy nahi ban paayi. App ko uninstall na karein, data clear na karein, aur admin ko batayein.';closeSheet();return}
+  const off=auth.onAuthStateChanged(async u=>{off();if(u){enter(u);return}noDb=await dbMissing();noDb?startGuest():openLogin()});
   return}
- $('#net').textContent='Abhi data sirf is phone mein save ho raha hai. Family ke saath share karne ke liye app mein Firebase jodna hoga.';
+ $('#net').textContent='Abhi data sirf is phone mein save ho raha hai. Family ke saath share karne ke liye app mein Firebase jodna hoga.';closeSheet();
 });
 }
 </script>

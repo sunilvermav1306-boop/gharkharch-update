@@ -12,7 +12,7 @@ Kram mat badaliye: purani app ki jo entries online nahi pahunchi hain, wo galat 
 
 1. [Firebase console](https://console.firebase.google.com) → **Authentication → Sign-in method → Email/Password** Enable kijiye.
 2. **update.bat** chalaiye. Isse sirf nayi app live hoti hai.
-3. **Har member ke phone mein** app band karke dobara kholiye. Login page par hare rang mein "Is phone ki … purani entries surakshit hain" dikhna chahiye. Jis phone mein entries thi par ye line na dikhe, wahan ruk jaiye.
+3. **Har member ke phone mein** app band karke dobara kholiye. Naya hara design dikhna chahiye. Upar apne naam par click karke sabse neeche "Version 5.0 · Is phone mein … entries" dekhiye. Jis phone mein entries thi par 0 dikhe, wahan ruk jaiye.
 4. Ab Firebase console mein **Firestore Database → Create database**: ID `(default)`, location `asia-south1`, **production mode**.
 5. **rules-update.bat** chalaiye.
 
